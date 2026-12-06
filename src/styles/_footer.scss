@@ -1,0 +1,96 @@
+.footer {
+  --footer-muted: #c4d2ec;
+  --footer-line: #b6c8ef39;
+  --footer-accent: #f3d28a;
+  margin-top: clamp(25px, 4vw, 54px);
+  background: #0c1e49;
+  color: #f8fbff;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.11fr) minmax(0, 1fr) minmax(0, .83fr);
+  align-items: start;
+  gap: clamp(14px, 3.65vw, 50px);
+  padding-block: clamp(23px, 3.5vw, 43px) clamp(18px, 2.8vw, 32px);
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(11px, 2vw, 24px);
+}
+.footer-brand p {
+  max-width: 13em;
+  margin: 0;
+  font-size: clamp(.95rem, 1.45vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.6;
+}
+.footer-group {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  min-width: 0;
+  padding-inline-start: clamp(12px, 2.35vw, 32px);
+  border-inline-start: 1px solid var(--footer-line);
+}
+.footer-group h2 {
+  margin-bottom: 3px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(9px, 1.4vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-group a {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  color: var(--footer-muted);
+  font-size: .86rem;
+}
+.footer-phone {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.footer-group .footer-phone {
+  color: var(--footer-accent);
+  font-size: 1.12rem;
+}
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .27em;
+}
+.footer a:focus-visible {
+  outline-color: var(--footer-accent);
+}
+.footer-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px 18px;
+  padding-block: 13px 15px;
+  border-block-start: 1px solid var(--footer-line);
+  color: var(--footer-muted);
+  font-size: .81rem;
+}
+.footer-name {
+  color: #f8fbff;
+}
+.footer-copyright {
+  text-align: center;
+}
+.footer-credit {
+  justify-self: end;
+  text-align: end;
+  color: var(--footer-muted);
+}
+a.footer-credit {
+  color: var(--footer-accent);
+}

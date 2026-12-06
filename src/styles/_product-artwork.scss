@@ -1,0 +1,42 @@
+.sprite {
+  --offset-x: calc(var(--mx, 0px) * var(--depth));
+  --offset-y: calc((var(--my, 0px) + var(--sy, 0px)) * var(--depth));
+  position: absolute;
+  left: var(--x);
+  bottom: var(--y);
+  z-index: var(--layer);
+  translate: calc(-50% + var(--offset-x)) var(--offset-y);
+}
+
+.pack {
+  --pack-height: calc(var(--size) * var(--pack-scale));
+  height: var(--pack-height);
+  pointer-events: none;
+}
+.pack-image {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(4px 12px 9px #0e254a44);
+}
+.pack-image, .splash img {
+  transform: rotate(var(--angle));
+  transform-origin: center 85%;
+}
+
+.splash {
+  width: var(--size);
+  pointer-events: none;
+}
+.splash img {
+  width: 100%;
+  opacity: var(--alpha);
+  filter: hue-rotate(var(--hue)) saturate(1.48) contrast(1.08);
+  transform: rotate(var(--angle)) scaleX(var(--flip));
+}
+.splash[data-liquid-tone="water"] img {
+  filter: grayscale(1) contrast(.42) brightness(1.48) drop-shadow(0 1px 1px #52647a38);
+}
+.splash[data-liquid-tone="cola"] img {
+  filter: grayscale(1) sepia(.78) saturate(.86) brightness(.53) contrast(1.23);
+}

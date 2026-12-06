@@ -1,0 +1,80 @@
+@use "responsive";
+
+:root:lang(en) {
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+}
+
+body:lang(en) {
+  font-family: inherit;
+}
+
+.partnership-surface:dir(ltr) {
+  justify-content: flex-end;
+}
+
+.partnership-contact h1:lang(en) {
+  font-size: clamp(1.9rem, 4vw, 3.35rem);
+}
+
+@media (width > responsive.$phone) {
+  .partnership-copy:dir(ltr) {
+    // Leave room for the truck and the forward perspective of the copy.
+    width: 44%;
+  }
+}
+
+.language-switch {
+  position: absolute;
+  inset-block-start: calc(var(--header-top) + var(--nav-expanded-height) + 2px);
+  inset-inline-end: max(3%, calc((100% - 990px) / 2));
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid #fff;
+  border-radius: 100px;
+  background: #f7fcff;
+  color: var(--ink);
+  font: 800 .75rem system-ui, sans-serif;
+  box-shadow: 0 4px 16px #2c70a322;
+  pointer-events: auto;
+
+  &:hover {
+    color: var(--red);
+  }
+
+  &:lang(fa) {
+    font-family: Dastkhat, Tahoma, sans-serif;
+  }
+
+  .header[data-compact] & {
+    inset-block-start: calc(var(--header-top) + var(--nav-expanded-height) / 2 + 28px);
+    inset-inline-end: max(3%, calc((100% - 760px) / 2));
+  }
+}
+
+@media (min-width: 1120px) {
+  .language-switch,
+  .header[data-compact] .language-switch {
+    inset-block-start: calc(var(--header-top) + var(--nav-expanded-height) / 2 - 22px);
+    inset-inline-end: calc((100% - 990px) / 2 - 56px);
+  }
+
+  .header[data-compact] .language-switch {
+    inset-inline-end: calc((100% - 760px) / 2 - 56px);
+  }
+}
+
+@media (max-width: responsive.$tablet) {
+  .hero-copy {
+    padding-block-start: calc(var(--nav-logo-height) + 59px);
+  }
+
+  .header:not(.header-home) + main {
+    padding-block-start: calc(var(--header-top) + var(--nav-expanded-height) + 36px);
+  }
+
+  :root {
+    scroll-padding-top: calc(var(--header-top) + var(--nav-logo-height) + 20px);
+  }
+}
+

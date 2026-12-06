@@ -1,0 +1,122 @@
+@use "mixins";
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: var(--nav-expanded-height);
+  align-items: center;
+  padding-block-start: var(--header-top);
+  pointer-events: none;
+}
+
+.header:not(.header-home) + main {
+  padding-block-start: calc(var(--header-top) + var(--nav-expanded-height));
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) clamp(110px, 16vw, 174px) repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  width: min(94%, 990px);
+  height: var(--nav-expanded-height);
+  margin-inline: auto;
+  padding-inline: clamp(5px, 2vw, 30px);
+  border: 1px solid #fffc;
+  border-radius: 100px;
+  background: #f7fcffe0;
+  box-shadow: inset 0 1px 5px #fff, 0 4px 16px #2c70a322;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+  transition: height 180ms ease-out, width 180ms ease-out, padding 180ms ease-out;
+}
+
+.header[data-compact] .nav {
+  width: min(94%, 760px);
+  height: 46px;
+  padding-inline: clamp(5px, 1vw, 15px);
+}
+
+.nav > a:not(.brand) {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 5px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(.67rem, 1.25vw, .93rem);
+  font-weight: 700;
+}
+
+.nav > a:not(.brand):hover {
+  color: var(--red);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+.brand img {
+  width: auto;
+  height: 66px;
+}
+.brand-mark {
+  display: block;
+  position: relative;
+  height: var(--nav-logo-height);
+  aspect-ratio: 190 / 164;
+  pointer-events: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.brand-mark-frame,
+.brand-mark-insignia {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@include mixins.precise-pointer-motion {
+  .brand-mark {
+    transform: perspective(420px)
+      rotateX(calc(var(--pointer-y, 0) * -15deg))
+      rotateY(calc(var(--pointer-x, 0) * 16deg));
+    transform-style: preserve-3d;
+    transition: scale 180ms ease-out;
+  }
+
+  .brand-mark-original,
+  .brand-mark-frame,
+  .brand-mark-insignia {
+    transition: opacity 130ms ease-out;
+  }
+
+  .brand-mark-insignia {
+    transform: translate(calc(var(--mx, 0px) * .43), calc(var(--my, 0px) * .4));
+    transition: opacity 130ms ease-out, translate 200ms ease-out;
+    filter: drop-shadow(0 2px 2px #071029bd);
+  }
+
+  .nav .brand:is(:hover, :focus-visible) .brand-mark[data-layers-ready] {
+    scale: 1.025;
+
+    .brand-mark-original {
+      opacity: 0;
+    }
+
+    .brand-mark-frame,
+    .brand-mark-insignia {
+      opacity: 1;
+    }
+
+    .brand-mark-insignia {
+      translate: 0 0 21px;
+    }
+  }
+}

@@ -1,0 +1,212 @@
+@use "mixins";
+
+.benefits {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: var(--content);
+  margin: -10px auto 0;
+  padding: 7px 12px;
+  list-style: none;
+  border: 1px solid #fff;
+  border-radius: 100px;
+  background: #f6faff;
+  box-shadow: 0 9px 24px #214a7826;
+}
+
+.benefits a {
+  display: flex;
+  min-height: 44px;
+  height: 100%;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: .75em;
+  padding-inline: .5em;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(.67rem, 1.12vw, .9rem);
+}
+
+.benefits a:hover {
+  background: #e7f2fe;
+  color: var(--red);
+}
+
+.benefits a:focus-visible {
+  outline-offset: -3px;
+}
+
+.benefits li + li {
+  border-inline-start: 1px solid var(--line);
+}
+.benefits a span {
+  width: .63em;
+  height: .63em;
+  flex: none;
+  rotate: 45deg;
+  border: 2px solid var(--red);
+  border-radius: 2px;
+}
+
+.collection {
+  padding-block: 36px 34px;
+}
+.section-head {
+  margin: 0 auto 25px;
+  text-align: center;
+}
+.section-head p {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: .91rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+.filters button {
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: white;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 7px 16px;
+  font-size: .82rem;
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 49px 18px;
+}
+.product-card {
+  --card-art-ratio: 1.39;
+  --card-pack-scale: 2;
+  min-width: 0;
+  perspective: 760px;
+  container-type: inline-size;
+}
+
+.card-link {
+  display: block;
+  padding-block-start: calc(100cqw / var(--card-art-ratio) *
+    (var(--card-pack-scale) * (1 + .9 * (var(--max-package-scale) - 1)) - 1));
+  transform-style: preserve-3d;
+}
+
+.card-image {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--card-art-ratio);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: center top;
+  transform: rotateX(calc(var(--pointer-y, 0) * -9deg)) rotateY(calc(var(--pointer-x, 0) * 11deg));
+}
+
+.card-art {
+  display: block;
+  position: absolute;
+  inset: 3% 3% 1%;
+}
+.card-image .card-art {
+  --card-foreground-lift: 24px;
+  inset: 10% 3% 2%;
+  transform-style: preserve-3d;
+}
+.card-image .sprite, .detail-art .sprite {
+  transform: translateZ(var(--lift));
+}
+.card-image .pack {
+  height: calc(var(--pack-height) * var(--card-pack-scale));
+}
+.card-art .splash {
+  transform-origin: center bottom;
+}
+.card-art .splash img {
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent),
+    linear-gradient(transparent, black 5%, black 94%, transparent);
+  mask-composite: intersect;
+}
+.card-image .pack-image {
+  filter: drop-shadow(6px 9px 8px #17234138);
+  transition: scale 150ms cubic-bezier(.2,.7,.25,1);
+}
+.card-link:focus-visible .pack-image {
+  scale: 1.07;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.card-link:focus-visible .pack-image {
+  filter: drop-shadow(1px 0 1px #095cc7) drop-shadow(-1px 0 1px #095cc7) drop-shadow(0 2px 2px #095cc7);
+}
+@include mixins.precise-pointer-motion {
+  .card-link:hover .pack-image {
+    scale: 1.07;
+  }
+}
+
+body:not(.sal-disabled) .product-card:not(.shown):not(:focus-within) {
+  opacity: 0;
+}
+.product-card.shown .card-image {
+  animation: card-rise 670ms cubic-bezier(.17,.8,.25,1) both;
+  animation-delay: var(--enter-delay);
+}
+.product-card.shown .pack {
+  animation: card-pack-rise 580ms cubic-bezier(.17,.8,.21,1.12) both;
+  animation-delay: calc(var(--enter-delay) + 60ms);
+}
+.product-card.shown .splash {
+  animation: card-burst 620ms cubic-bezier(.18,.75,.22,1) both;
+  animation-delay: calc(var(--enter-delay) + 260ms + var(--step) * 85ms);
+}
+.product-card:focus-within .card-image, .product-card:focus-within .sprite {
+  animation: none;
+}
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    scale: .93;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+@keyframes card-pack-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20%, var(--lift)) scale(.68);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(var(--lift));
+  }
+}
+@keyframes card-burst {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 15%, var(--lift)) scale(.26);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(var(--lift));
+  }
+}
+.all-products {
+  margin-top: 27px;
+  text-align: center;
+}

@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+/dist/
+*.tsbuildinfo
+
+# Local environment settings and Vite mode overrides
+/.env
+/.env.*
+!/.env.example
+!/.env.*.example
+
+# npm diagnostics
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Locally installed, disabled skill
+/.agents/skills/ui-ux-pro-max/

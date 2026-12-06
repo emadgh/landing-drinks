@@ -1,0 +1,102 @@
+.detail {
+  padding-block: 27px 48px;
+}
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.detail-back:hover, .detail-source:hover {
+  color: var(--red);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-areas: "heading art" "info art";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: clamp(26px, 5vw, 68px);
+  row-gap: 14px;
+}
+.detail-heading {
+  grid-area: heading;
+  padding-top: 10px;
+}
+.detail-info {
+  grid-area: info;
+}
+.detail-art {
+  grid-area: art;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / calc(1.07 + .65 * max(0, var(--detail-package-scale) - 1));
+  perspective: 980px;
+}
+.detail-art .card-art {
+  inset: calc(14% + 42% * max(0, var(--detail-package-scale) - 1)) 4% 5%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--pointer-y, 0) * -12deg)) rotateY(calc(var(--pointer-x, 0) * 16deg));
+}
+.detail-art .pack {
+  height: calc(var(--size) * (.5 + .6 * var(--pack-scale)));
+}
+.detail h1 {
+  font-size: clamp(2rem, 4.15vw, 3.9rem);
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.product-type {
+  color: var(--red);
+  font-size: .91rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.product-english {
+  text-align: match-parent;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.detail-description {
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.95;
+}
+.detail-specs {
+  margin-top: 22px;
+}
+.detail-specs h2 {
+  font-size: 1.27rem;
+  margin-bottom: 8px;
+}
+.detail-specs dl {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.detail-specs dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, .75fr) minmax(0, 1.25fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .95rem;
+}
+.detail-specs dt {
+  color: var(--muted);
+}
+.detail-specs dd {
+  margin: 0;
+  font-weight: 700;
+}
+.detail-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 7px;
+  font-size: .86rem;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}

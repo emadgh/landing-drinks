@@ -1,0 +1,26 @@
+[data-product-travel-hidden] {
+  visibility: hidden;
+}
+:root[data-product-travel-active] .card-link .pack-image {
+  scale: 1;
+}
+.product-travel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: clip;
+  pointer-events: none;
+}
+.product-travel-scrim {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #e4eff9d9;
+  backdrop-filter: blur(13px);
+}
+.product-travel img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: none;
+  filter: drop-shadow(6px 14px 14px #132f5145);
+}

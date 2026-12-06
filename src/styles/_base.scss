@@ -1,0 +1,87 @@
+@font-face {
+  font-family: Dastkhat;
+  src: url("../../assets/fonts/Dastkhat-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0c215d;
+  --muted: #435373;
+  --red: #c90b20;
+  --line: #d3e2ef;
+  --content: min(94%, 1190px);
+  --nav-logo-height: clamp(92px, 10vw, 132px);
+  --header-top: 14px;
+  --nav-expanded-height: calc(var(--nav-logo-height) - 10px);
+  scroll-padding-top: calc(var(--header-top) + var(--nav-logo-height) + 10px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7fbff, #fff 54%, #eff7ff);
+  color: var(--ink);
+  font-family: Dastkhat, Tahoma, "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root > main {
+  flex: 1 0 auto;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid #095cc7;
+  outline-offset: 4px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+.site-width {
+  width: var(--content);
+  margin-inline: auto;
+}
+
+[data-pointer-art] {
+  --mx: calc(var(--pointer-x, 0) * 32px);
+  --my: calc(var(--pointer-y, 0) * 24px);
+}
+
+h1 em, h2 em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.section-head h1, .section-head h2, .partnership :is(h1, h2), .about-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.35;
+  text-wrap: balance;
+}
