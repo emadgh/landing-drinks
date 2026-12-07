@@ -16,6 +16,15 @@ Open the address printed by Vite. Run `npm run build` to type-check the source a
 
 Set `VITE_DESIGNER_URL` to the designer's website before building to link the footer credit.
 
+## Standalone HTML (offline demo)
+
+```sh
+npm ci
+npm run build:standalone
+```
+
+Open `dist-standalone/index.html` directly in a modern browser, or send that one file. React, JavaScript, compiled CSS, the local Persian font, product artwork, splash layers, startup logo and other local page assets are embedded. Hash-based navigation works without a web server. External source-photo, map and contact links are retained and require their usual external services when opened. The standalone build is separate from `npm run build` and does not change `dist/`. No extra npm dependencies are needed.
+
 ## Styles
 
 Vite compiles `src/styles/main.scss` with Dart Sass. The entry point loads feature-specific partials with `@use`. Shared CSS custom properties live in `_base.scss`, shared Sass mixins in `_mixins.scss`, and viewport and reduced-motion overrides in `_responsive.scss`.
